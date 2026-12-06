@@ -302,12 +302,16 @@ class WxmLatestRewardEntity(WxmRewardsEntity, sensor.SensorEntity):
         super().__init__(coordinator, wxm_device, id_suffix="_latest_reward")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override]
-        return self.rewards.latest_reward.total_reward
+    def native_value(self) -> float | None:  # type: ignore[override]
+        if (latest := self.rewards.latest_reward) is None:
+            return None
+        return latest.total_reward
 
     @property
     def extra_state_attributes(self) -> Mapping[str, Any]:  # type: ignore[override]
-        return {"reward_time": self.rewards.latest_reward.timestamp}
+        if (latest := self.rewards.latest_reward) is None:
+            return {}
+        return {"reward_time": latest.timestamp}
 
 
 class WxmDataQualityEntity(WxmRewardsEntity, sensor.SensorEntity):
@@ -324,9 +328,13 @@ class WxmDataQualityEntity(WxmRewardsEntity, sensor.SensorEntity):
         super().__init__(coordinator, wxm_device, id_suffix="_data_quality")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override]
-        return self.rewards.latest_reward.base_reward_score
+    def native_value(self) -> float | None:  # type: ignore[override]
+        if (latest := self.rewards.latest_reward) is None:
+            return None
+        return latest.base_reward_score
 
     @property
     def extra_state_attributes(self) -> Mapping[str, Any]:  # type: ignore[override]
-        return {"reward_time": self.rewards.latest_reward.timestamp}
+        if (latest := self.rewards.latest_reward) is None:
+            return {}
+        return {"reward_time": latest.timestamp}
