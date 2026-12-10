@@ -1,9 +1,9 @@
 """The WeatherXM integration."""
 
+from typing import TYPE_CHECKING
+
 import pywxm
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_ACCESS_TOKEN, Platform
-from homeassistant.core import HomeAssistant
 from homeassistant.helpers import aiohttp_client
 
 from .const import CONF_DEVICE_ID
@@ -13,6 +13,10 @@ from .entities import (
     WxmForecastCoordinator,
     WxmRewardsCoordinator,
 )
+
+if TYPE_CHECKING:
+    from homeassistant.config_entries import ConfigEntry
+    from homeassistant.core import HomeAssistant
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,

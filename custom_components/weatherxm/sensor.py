@@ -3,12 +3,9 @@
 Sensor entities are created for current weather measurements.
 """
 
-from collections.abc import Mapping
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import pywxm
 from homeassistant.components import sensor
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     DEGREE,
     PERCENTAGE,
@@ -19,8 +16,6 @@ from homeassistant.const import (
     UnitOfTemperature,
     UnitOfVolumetricFlux,
 )
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .entities import (
     WxmCoordinator,
@@ -29,6 +24,14 @@ from .entities import (
     WxmRewardsCoordinator,
     WxmRewardsEntity,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    import pywxm
+    from homeassistant.config_entries import ConfigEntry
+    from homeassistant.core import HomeAssistant
+    from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 
 async def async_setup_entry(
@@ -64,7 +67,7 @@ async def async_setup_entry(
     )
 
 
-class WxmTemperatureEntity(WxmEntity, sensor.SensorEntity):
+class WxmTemperatureEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the current temperature."""
 
     _attr_name = "Temperature"
@@ -77,11 +80,11 @@ class WxmTemperatureEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_temperature")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override] # MyPy can't handle this property override
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.temperature
 
 
-class WxmApparentTemperatureEntity(WxmEntity, sensor.SensorEntity):
+class WxmApparentTemperatureEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the current apparent (feels-like) temperature."""
 
     _attr_name = "Apparent Temperature"
@@ -94,11 +97,11 @@ class WxmApparentTemperatureEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_apparent_temperature")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override] # MyPy can't handle this property override
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.apparent_temperature
 
 
-class WxmDewPointEntity(WxmEntity, sensor.SensorEntity):
+class WxmDewPointEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the current dew point."""
 
     _attr_name = "Dew Point"
@@ -111,11 +114,11 @@ class WxmDewPointEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_dew_point")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override] # MyPy can't handle this property override
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.dew_point
 
 
-class WxmHumidityEntity(WxmEntity, sensor.SensorEntity):
+class WxmHumidityEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the current humidity."""
 
     _attr_name = "Humidity"
@@ -127,11 +130,11 @@ class WxmHumidityEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_humidity")
 
     @property
-    def native_value(self) -> int:  # type: ignore[override]
+    def native_value(self) -> int:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.humidity
 
 
-class WxmDailyPrecipitationEntity(WxmEntity, sensor.SensorEntity):
+class WxmDailyPrecipitationEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the daily rainfall."""
 
     _attr_name = "Daily Precipitation"
@@ -144,11 +147,11 @@ class WxmDailyPrecipitationEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_precipitation_accumulated")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override]
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.precipitation_accumulated
 
 
-class WxmPrecipitationRateEntity(WxmEntity, sensor.SensorEntity):
+class WxmPrecipitationRateEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the current precipitation rate."""
 
     _attr_name = "Precipitation Rate"
@@ -161,11 +164,11 @@ class WxmPrecipitationRateEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_precipitation_rate")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override]
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.precipitation_rate
 
 
-class WxmWindSpeedEntity(WxmEntity, sensor.SensorEntity):
+class WxmWindSpeedEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the current wind speed."""
 
     _attr_name = "Wind Speed"
@@ -178,11 +181,11 @@ class WxmWindSpeedEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_wind_speed")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override]
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.wind_speed
 
 
-class WxmWindGustSpeedEntity(WxmEntity, sensor.SensorEntity):
+class WxmWindGustSpeedEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the current wind gust speed."""
 
     _attr_name = "Wind Gust Speed"
@@ -195,11 +198,11 @@ class WxmWindGustSpeedEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_wind_gust")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override]
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.wind_gust
 
 
-class WxmWindDirectionEntity(WxmEntity, sensor.SensorEntity):
+class WxmWindDirectionEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the originating wind direction."""
 
     _attr_name = "Wind Direction"
@@ -213,11 +216,11 @@ class WxmWindDirectionEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_wind_direction")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override]
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.wind_direction
 
 
-class WxmAbsolutePressure(WxmEntity, sensor.SensorEntity):
+class WxmAbsolutePressure(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the absolute air pressure."""
 
     _attr_name = "Pressure"
@@ -230,11 +233,11 @@ class WxmAbsolutePressure(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_absolute_pressure")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override]
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.absolute_pressure
 
 
-class WxmUvIndexEntity(WxmEntity, sensor.SensorEntity):
+class WxmUvIndexEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the current UV index."""
 
     _attr_name = "UV Index"
@@ -247,11 +250,11 @@ class WxmUvIndexEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_uv_index")
 
     @property
-    def native_value(self) -> int:  # type: ignore[override]
+    def native_value(self) -> int:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.uv_index
 
 
-class WxmSolarIrradianceEntity(WxmEntity, sensor.SensorEntity):
+class WxmSolarIrradianceEntity(WxmEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the current solar irradience."""
 
     _attr_name = "Solar Irradiance"
@@ -264,11 +267,11 @@ class WxmSolarIrradianceEntity(WxmEntity, sensor.SensorEntity):
         super().__init__(coordinator, id_suffix="_solar_irradiance")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override]
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.current_weather.solar_irradiance
 
 
-class WxmTotalRewardsEntity(WxmRewardsEntity, sensor.SensorEntity):
+class WxmTotalRewardsEntity(WxmRewardsEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the total rewards earned."""
 
     _attr_name = "Total Rewards"
@@ -283,11 +286,11 @@ class WxmTotalRewardsEntity(WxmRewardsEntity, sensor.SensorEntity):
         super().__init__(coordinator, wxm_device, id_suffix="_total_rewards")
 
     @property
-    def native_value(self) -> float:  # type: ignore[override]
+    def native_value(self) -> float:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self.rewards.total_rewards
 
 
-class WxmLatestRewardEntity(WxmRewardsEntity, sensor.SensorEntity):
+class WxmLatestRewardEntity(WxmRewardsEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the latest reward earned."""
 
     _attr_name = "Latest Reward"
@@ -302,19 +305,19 @@ class WxmLatestRewardEntity(WxmRewardsEntity, sensor.SensorEntity):
         super().__init__(coordinator, wxm_device, id_suffix="_latest_reward")
 
     @property
-    def native_value(self) -> float | None:  # type: ignore[override]
+    def native_value(self) -> float | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         if (latest := self.rewards.latest_reward) is None:
             return None
         return latest.total_reward
 
     @property
-    def extra_state_attributes(self) -> Mapping[str, Any]:  # type: ignore[override]
+    def extra_state_attributes(self) -> Mapping[str, Any]:  # pyright: ignore[reportIncompatibleVariableOverride]
         if (latest := self.rewards.latest_reward) is None:
             return {}
         return {"reward_time": latest.timestamp}
 
 
-class WxmDataQualityEntity(WxmRewardsEntity, sensor.SensorEntity):
+class WxmDataQualityEntity(WxmRewardsEntity, sensor.SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Sensor entity reporting the latest data quality."""
 
     _attr_name = "Data Quality"
@@ -328,13 +331,13 @@ class WxmDataQualityEntity(WxmRewardsEntity, sensor.SensorEntity):
         super().__init__(coordinator, wxm_device, id_suffix="_data_quality")
 
     @property
-    def native_value(self) -> float | None:  # type: ignore[override]
+    def native_value(self) -> float | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         if (latest := self.rewards.latest_reward) is None:
             return None
         return latest.base_reward_score
 
     @property
-    def extra_state_attributes(self) -> Mapping[str, Any]:  # type: ignore[override]
+    def extra_state_attributes(self) -> Mapping[str, Any]:  # pyright: ignore[reportIncompatibleVariableOverride]
         if (latest := self.rewards.latest_reward) is None:
             return {}
         return {"reward_time": latest.timestamp}

@@ -5,19 +5,15 @@ A single weather entity is created for the configured weather station.
 
 import datetime
 import zoneinfo
-from typing import cast
+from typing import TYPE_CHECKING
 
-import pywxm
 from homeassistant.components import weather
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     UnitOfPrecipitationDepth,
     UnitOfPressure,
     UnitOfSpeed,
     UnitOfTemperature,
 )
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from .entities import (
@@ -26,6 +22,12 @@ from .entities import (
     WxmForecastCoordinator,
     device_info,
 )
+
+if TYPE_CHECKING:
+    import pywxm
+    from homeassistant.config_entries import ConfigEntry
+    from homeassistant.core import HomeAssistant
+    from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 _MAX_HOURLY_FORECASTS = 48
 
@@ -73,53 +75,53 @@ class WxmWeatherEntity(
 
     @property
     def _current_weather(self) -> pywxm.HourlyWeatherData:
-        return cast(pywxm.WxmDevice, self.coordinators.device.data).current_weather
+        return self.coordinators.device.data.current_weather
 
     @property
     def _forecast(self) -> pywxm.WeatherForecast:
-        return cast(pywxm.WeatherForecast, self.coordinators.forecast.data)
+        return self.coordinators.forecast.data
 
     @property
-    def condition(self) -> str | None:  # type: ignore[override] # MyPy doesn't handle these property overrides.
+    def condition(self) -> str | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         return _condition_wxm_to_ha(self._current_weather.icon)
 
     @property
-    def humidity(self) -> float | None:  # type: ignore[override]
+    def humidity(self) -> float | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         return float(self._current_weather.humidity)
 
     @property
-    def native_apparent_temperature(self) -> float | None:  # type: ignore[override]
+    def native_apparent_temperature(self) -> float | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self._current_weather.apparent_temperature
 
     @property
-    def native_dew_point(self) -> float | None:  # type: ignore[override]
+    def native_dew_point(self) -> float | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self._current_weather.dew_point
 
     @property
-    def native_pressure(self) -> float | None:  # type: ignore[override]
+    def native_pressure(self) -> float | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self._current_weather.absolute_pressure
 
     @property
-    def native_temperature(self) -> float | None:  # type: ignore[override]
+    def native_temperature(self) -> float | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self._current_weather.temperature
 
     @property
-    def native_wind_gust_speed(self) -> float | None:  # type: ignore[override]
+    def native_wind_gust_speed(self) -> float | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self._current_weather.wind_gust
 
     @property
-    def native_wind_speed(self) -> float | None:  # type: ignore[override]
+    def native_wind_speed(self) -> float | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self._current_weather.wind_speed
 
     @property
-    def uv_index(self) -> float | None:  # type: ignore[override]
+    def uv_index(self) -> float | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         return float(self._current_weather.uv_index)
 
     @property
-    def wind_bearing(self) -> float | str | None:  # type: ignore[override]
+    def wind_bearing(self) -> float | str | None:  # pyright: ignore[reportIncompatibleVariableOverride]
         return self._current_weather.wind_direction
 
-    async def async_forecast_hourly(self) -> list[weather.Forecast] | None:
+    def _async_forecast_hourly(self) -> list[weather.Forecast] | None:
         # Gather the available hourly forecast data from now for up to 48 hours
         now = dt_util.now()
         hourly_forecasts: list[weather.Forecast] = []
@@ -134,7 +136,7 @@ class WxmWeatherEntity(
 
         return hourly_forecasts
 
-    async def async_forecast_daily(self) -> list[weather.Forecast] | None:
+    def _async_forecast_daily(self) -> list[weather.Forecast] | None:
         # Gather the available daily forecast data
         return [
             _daily_wxm_to_ha(

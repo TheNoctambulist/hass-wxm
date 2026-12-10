@@ -11,12 +11,15 @@ Home Assistant weather integration for WeatherXM weather stations.
 ![WeatherXM](./images/wxm-hero.png)
 
 ## Table Of Contents
+<!-- ha-marketplace:exclude-start -->
 * [:computer: Installation](#-installation)
+<!-- ha-marketplace:exclude-end -->
 * [:gear: Configuration](#️-configuration)
 * [:bulb: Usage](#-usage)
 * [:yellow_heart: Say Thank You](#-say-thank-you)
 
 
+<!-- ha-marketplace:exclude-start -->
 ## :computer: Installation
 
 <details>
@@ -44,6 +47,7 @@ This integration can be added to Home Assistant as a [custom HACS repository](ht
 [![Add integration][my-hass-add-integration-img]][my-hass-add-integration]
 
 </details>
+<!-- ha-marketplace:exclude-end -->
 
 ## :gear: Configuration
 Configuration of the integration is performed using a config flow in the user interface.

@@ -2,8 +2,8 @@
 
 from typing import Any
 
+import probatio
 import pywxm
-import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.const import CONF_ACCESS_TOKEN, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.helpers import aiohttp_client, selector
@@ -12,10 +12,10 @@ from .const import CONF_DEVICE_ID, CONF_MINOR_VERSION, CONF_VERSION, DOMAIN
 
 _CONTEXT_WXM_CLIENT = "wxm_client"
 
-_CREDENTIALS_SCHEMA = vol.Schema(
+_CREDENTIALS_SCHEMA = probatio.Schema(
     {
-        vol.Required(CONF_USERNAME): str,
-        vol.Required(CONF_PASSWORD): str,
+        probatio.Required(CONF_USERNAME): str,
+        probatio.Required(CONF_PASSWORD): str,
     }
 )
 
@@ -38,7 +38,7 @@ class WxmConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if data is None:
             return self.async_show_form(
                 step_id="reauth_confirm",
-                data_schema=vol.Schema({}),
+                data_schema=probatio.Schema({}),
             )
         return await self.async_step_user()
 
@@ -91,9 +91,9 @@ class WxmConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         device_select_options: list[selector.SelectOptionDict] = [
             {"label": d.friendly_name or d.name, "value": d.id} for d in devices
         ]
-        data_schema = vol.Schema(
+        data_schema = probatio.Schema(
             {
-                vol.Required(CONF_DEVICE_ID): selector.SelectSelector(
+                probatio.Required(CONF_DEVICE_ID): selector.SelectSelector(
                     selector.SelectSelectorConfig(options=device_select_options)
                 )
             }

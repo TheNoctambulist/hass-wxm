@@ -3,15 +3,18 @@
 import datetime
 import logging
 from dataclasses import dataclass
-from typing import cast
+from typing import TYPE_CHECKING
 
+import homeassistant.exceptions
 import pywxm
-from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry, update_coordinator
 from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN
+
+if TYPE_CHECKING:
+    from homeassistant.config_entries import ConfigEntry
+    from homeassistant.core import HomeAssistant
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -22,7 +25,7 @@ class WxmCoordinator(update_coordinator.DataUpdateCoordinator[pywxm.WxmDevice]):
     def __init__(
         self,
         hass: HomeAssistant,
-        config_entry: ConfigEntry["WxmCoordinators"],
+        config_entry: ConfigEntry[WxmCoordinators],
         wxm_api: pywxm.WxmApi,
         device_id: str,
     ) -> None:
@@ -43,7 +46,7 @@ class WxmCoordinator(update_coordinator.DataUpdateCoordinator[pywxm.WxmDevice]):
         try:
             device_info = await self.wxm_api.get_device(self.device_id)
         except pywxm.AuthenticationError as e:
-            raise update_coordinator.ConfigEntryAuthFailed from e
+            raise homeassistant.exceptions.ConfigEntryAuthFailed from e
         except pywxm.UnexpectedError as e:
             raise update_coordinator.UpdateFailed(
                 f"Error communicating with WeatherXM: {e.message}"
@@ -61,7 +64,7 @@ class WxmRewardsCoordinator(
     def __init__(
         self,
         hass: HomeAssistant,
-        config_entry: ConfigEntry["WxmCoordinators"],
+        config_entry: ConfigEntry[WxmCoordinators],
         wxm_api: pywxm.WxmApi,
         device_id: str,
     ) -> None:
@@ -84,7 +87,7 @@ class WxmRewardsCoordinator(
         try:
             device_rewards = await self.wxm_api.get_latest_rewards(self.device_id)
         except pywxm.AuthenticationError as e:
-            raise update_coordinator.ConfigEntryAuthFailed from e
+            raise homeassistant.exceptions.ConfigEntryAuthFailed from e
         except pywxm.UnexpectedError as e:
             raise update_coordinator.UpdateFailed(
                 f"Error communicating with WeatherXM: {e.message}"
@@ -102,7 +105,7 @@ class WxmForecastCoordinator(
     def __init__(
         self,
         hass: HomeAssistant,
-        config_entry: ConfigEntry["WxmCoordinators"],
+        config_entry: ConfigEntry[WxmCoordinators],
         wxm_api: pywxm.WxmApi,
         device_id: str,
     ) -> None:
@@ -130,7 +133,7 @@ class WxmForecastCoordinator(
                 to_date=to_date,
             )
         except pywxm.AuthenticationError as e:
-            raise update_coordinator.ConfigEntryAuthFailed from e
+            raise homeassistant.exceptions.ConfigEntryAuthFailed from e
         except pywxm.UnexpectedError as e:
             raise update_coordinator.UpdateFailed(
                 f"Error communicating with WeatherXM: {e.message}"
@@ -165,8 +168,7 @@ class WxmEntity(update_coordinator.CoordinatorEntity[WxmCoordinator]):
 
     @property
     def wxm_device(self) -> pywxm.WxmDevice:
-        # Typing for self.coordinator doesn't seem to survive the base class generics.
-        return cast(pywxm.WxmDevice, self.coordinator.data)
+        return self.coordinator.data
 
     @property
     def current_weather(self) -> pywxm.HourlyWeatherData:
@@ -193,8 +195,7 @@ class WxmRewardsEntity(update_coordinator.CoordinatorEntity[WxmRewardsCoordinato
 
     @property
     def rewards(self) -> pywxm.DeviceRewards:
-        # Typing for self.coordinator doesn't seem to survive the base class generics.
-        return cast(pywxm.DeviceRewards, self.coordinator.data)
+        return self.coordinator.data
 
 
 def device_info(device: pywxm.WxmDevice) -> device_registry.DeviceInfo:
